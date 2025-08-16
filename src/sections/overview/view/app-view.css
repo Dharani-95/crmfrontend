@@ -1,0 +1,38 @@
+.fourGrid{
+    width: 100dvw;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap:30px;
+}
+.twoGrid{
+    width: 100dvw;
+    display: grid;
+    grid-template-columns: .5fr 1fr;
+    gap:30px;
+}
+.fourSamllGrid{
+    width: 100%;
+    display: grid;
+    gap:10px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media screen and (max-width: 800px) {
+    .fourGrid{
+        grid-template-columns: repeat(2, auto);
+    }
+    .twoGrid{
+        grid-template-columns: 1fr;
+    }
+    .fourSamllGrid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 500px) {
+    .fourGrid{
+        grid-template-columns: 1fr;
+    }
+    .fourSamllGrid{
+        display: none;
+    }
+}
