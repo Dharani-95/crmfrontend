@@ -178,6 +178,8 @@ export default function CustomerInfo({ propId, close }) {
     branchName: '',
     branchCode: '',
     emailId: '',
+    totalFees: '',
+    pendingFees: ''
   });
 
   const [payment, setPayment] = useState({
@@ -1492,6 +1494,7 @@ export default function CustomerInfo({ propId, close }) {
           open={editCustomerOpen}
           onClose={handleCustomerClose}
           TransitionComponent={Transition}
+          user={auth.user}
           paperprops={{
             component: 'form',
             onSubmit: (event) => {
@@ -2170,8 +2173,37 @@ export default function CustomerInfo({ propId, close }) {
                     : {customer.priority}
                   </span>
                 </div>
+                {/* Priority */}
+                <div
+                  className="firstcontainer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                    padding: '8px 0',
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      color: '#555',
+                      fontWeight: '500',
+                      width: '150px',
+                    }}
+                  >
+                    Amount
+                  </Typography>
+                  <span style={{ fontSize: "14px" }}>
+                    Total Fees:&nbsp;&nbsp;
+                    <span style={{ color: "green" }}>{customer.totalFees}</span>
+                    &nbsp;&nbsp; Pending:&nbsp;&nbsp;
+                    <span style={{ color: "red" }}>{customer.pendingFees}</span>
+                  </span>
+
+                </div>
               </Grid>
             </div>
+
 
             <div
               style={{
@@ -2269,10 +2301,10 @@ export default function CustomerInfo({ propId, close }) {
 
       {/* ------------Courses details----------- */}
       <Box sx={{ paddingLeft: 2, paddingRight: 2, paddingTop: 0 }}>
-        <Grid container spacing={1} columns={{ xs: 4, sm: 8, md: 12 }}>
+        <Grid container spacing={1} >
           <Grid
             item
-            xs={12}
+         size={{ xs: 12, md: 12 }}
             sx={{ marginTop: '20px', display: 'flex', flexDirection: 'column', paddingTop: 0 }}
           >
             <div>
@@ -2315,8 +2347,8 @@ export default function CustomerInfo({ propId, close }) {
                   <CircularProgress size={40} />
                 </div>
               ) : recordsToShow.length >= 1 ? (
-                <div className="table-container">
-                  <table className="table1">
+                <div className="table-container" style={{}}>
+                  <table className="table1" >
                     <thead className="thead1">
                       <tr>
                         <th>S.no</th>
@@ -2466,7 +2498,7 @@ export default function CustomerInfo({ propId, close }) {
           </Grid>
 
           {/* -----------1st card----------- */}
-          <Grid container px={3}>
+          <Grid item px={3}>
             {followUpdata.map((fUp) =>
               auth.user.uid === fUp.uid ? (
                 <Grid container justifyContent="flex-end">

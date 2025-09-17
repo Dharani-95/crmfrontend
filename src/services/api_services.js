@@ -4,9 +4,9 @@ import useAuthToken from './user_auth_token';
 
 
 
-const API_BASE_URL = 'https://login360.info:8080/services';
+// const API_BASE_URL = 'https://login360.info:8080/services';
 // const API_BASE_URL = 'http://192.168.29.140:8080/services';
-// const API_BASE_URL = 'http://localhost:8080/services';
+const API_BASE_URL = 'http://localhost:8080/services';
 
 
 const useApiService = () => {
